@@ -1,0 +1,87 @@
+TP N1 - Architecte des ordinateurs
+Etudiant : Duc Bruel BITSINDOU 
+Formateur : Mr Webster MITHOU
+
+==================================================
+EXERCICE 1 : IPv4 decimal vers binaire
+==================================================
+
+Algorithme IPv4_Decimal_Vers_Binaire
+Variables
+  octets : tableau[1..4] d'entiers
+  i, k, n : entiers
+  bin, adrDec, adrBin : chaînes
+Début
+  adrDec <- ""
+  adrBin <- ""
+  Pour i de 1 à 4 faire
+    Répéter
+      Écrire("Octet ", i, " (0-255) : ")
+      Lire(octets[i])
+      Si octets[i] < 0 OU octets[i] > 255 Alors
+        Écrire("Valeur invalide, recommencez.")
+      FinSi
+    Jusqu'à octets[i] >= 0 ET octets[i] <= 255
+
+    n <- octets[i]
+    bin <- ""
+    Pour k de 1 à 8 faire
+      bin <- (n MOD 2) + bin
+      n <- n DIV 2
+    FinPour
+
+    adrDec <- adrDec + octets[i]
+    adrBin <- adrBin + bin
+    Si i < 4 Alors
+      adrDec <- adrDec + "."
+      adrBin <- adrBin + "."
+    FinSi
+  FinPour
+  Écrire("Décimal : ", adrDec)
+  Écrire("Binaire : ", adrBin)
+Fin
+
+==================================================
+EXERCICE 2 : IPv4 binaire vers decimal
+==================================================
+
+Algorithme IPv4_Binaire_Vers_Decimal
+Variables
+  adresses : tableau[1..7] de chaînes
+  a, j, k, valeur, debut : entiers
+  octet, resultat : chaînes
+Début
+  adresses[1] <- "11000000.10101000.00000001.00000001"
+  adresses[2] <- "00001010.00000000.00000000.00000001"
+  adresses[3] <- "10101100.00010000.00000000.00000101"
+  adresses[4] <- "11111111.11111111.11111111.00000000"
+  adresses[5] <- "01111111.00000000.00000000.00000001"
+  adresses[6] <- "10000000.00000001.00000010.00000100"
+  adresses[7] <- "11000000.00000010.00000000.00001010"
+
+  Pour a de 1 à 7 faire
+    resultat <- ""
+    Pour j de 1 à 4 faire
+      debut <- (j - 1) * 9 + 1
+      octet <- SousChaîne(adresses[a], debut, 8)
+      valeur <- 0
+      Pour k de 1 à 8 faire
+        valeur <- valeur * 2 + ValeurNumérique(SousChaîne(octet, k, 1))
+      FinPour
+      resultat <- resultat + valeur
+      Si j < 4 Alors
+        resultat <- resultat + "."
+      FinSi
+    FinPour
+    Écrire(adresses[a], " -> ", resultat)
+  FinPour
+Fin
+
+Resultats attendus :
+1. 192.168.1.1
+2. 10.0.0.1
+3. 172.16.0.5
+4. 255.255.255.0
+5. 127.0.0.1
+6. 128.1.2.4
+7. 192.2.0.10
